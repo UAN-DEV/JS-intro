@@ -17,6 +17,11 @@ const user = {
     return `${this.firstName} ${this.lastName}`;
   },
   changePassword: (newPass) => (user.password = newPass),
+  getFullname: function () {
+    // контекст - ссылка на объект, для которого вызван метод
+    console.log(this === user);
+    return `${this.firstName} ${this.lastName}`;
+  },
 };
 
 const userFullname = user.getFullname();

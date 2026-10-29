@@ -73,6 +73,7 @@ confirm("Ok or Cancel"); // запрос подтверждения
 //   : console.log("Is not a number!");
 
 console.log(Number.isInteger(5.0000000000000001));
+console.log(Number.isInteger(5.0000000000000001))
 const op1 = Number(prompt("Введите первое число:"));
 const op2 = +prompt("Введите второе число:");
 const sum2 = op1 + op2;
@@ -82,3 +83,12 @@ console.log("sum2 :>> ", sum2.toFixed(4));
 prompt("Введите первое число:"); // запрос на ввод данных
 alert("Hello!!!"); // вывод сообщения
 confirm("Ok or Cancel"); // запрос подтверждения
+
+const num = Number(prompt("Enter number", 1001));
+Number.isFinite(num)
+  ? console.log(num, "- is a number")
+  : console.log("Is not a number!");
+
+prompt("Введите первое число:") // запрос на ввод данных
+alert('Hello!!!') // вывод сообщения
+confirm('Ok or Cancel')  // запрос подтверждения
