@@ -18,10 +18,9 @@ const user = {
   },
   changePassword: (newPass) => (user.password = newPass),
   getFullname: function () {
-    // контекст - ссылка на объект, для которого вызван метод
-    console.log(this === user);
     return `${this.firstName} ${this.lastName}`;
   },
+  changePassword: (newPass) => (user.password = newPass),
 };
 
 const userFullname = user.getFullname();
@@ -57,6 +56,7 @@ console.log(human.physParam.heigth);
 
 // Функция-конструктор
 console.log("Функция-конструктор");
+console.log('Функция-конструктор')
 
 // class User {
 //     constructor(firstName, lastName, age, password) {
@@ -76,6 +76,7 @@ function User(firstName, lastName, age, password) {
   this.age = age;
   this.password = password;
   //   this.makeOlder = function (){this.age++}
+//   this.makeOlder = function (){this.age++}
   //   return this - вызывается под капотом
 }
 
@@ -86,6 +87,10 @@ User.AVG = 85;
 User.prototype.makeOlder = function () {
   this.age++;
 };
+User.AVG = 85
+
+// Методы прототипа instance:
+User.prototype.makeOlder = function (){this.age++}
 
 const user1 = new User("Test", "Testovich", 20, "qwerty");
 console.log(user1.age);
@@ -105,12 +110,32 @@ user1.makeOlder();
 console.log(user1.age);
 console.log(user2.age);
 
+
+const user2 = new User("Test2", "Testovich2", 30, "131456");
+console.log(user2);
+ 
+
+
+user1.makeOlder()
+console.log(user1.age);
+console.log(user2);
+console.log(user1.age);
+user1.makeOlder()
+console.log(user1.age);
+user1.makeOlder()
+console.log(user1.age);
+user1.makeOlder()
+console.log(user1.age);
+console.log(user2.age);
+
+
 // function User(name) {
 //   this.name = name;
 // }
 
 // Записываем метод в прототип ОДИН раз
 User.prototype.sayHi = function () {
+User.prototype.sayHi = function() {
   console.log(`Привет, я ${this.name}`);
 };
 
@@ -155,3 +180,4 @@ Object.defineProperties(user1, {
 Object.preventExtensions(user1) // запрет добавления свойств
 
 
+// Проверка типа объекта
