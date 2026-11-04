@@ -33,3 +33,4 @@ console.log(arrNums.sort((a,b)=>a-b))
 console.log(arrNums.with(2,'two'))
 
 for (const num of arrNums) console.log(num)
+console.log('...months :>> ', ...months);
