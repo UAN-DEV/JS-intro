@@ -56,7 +56,10 @@ console.log(human.physParam.heigth);
 
 // Функция-конструктор
 console.log("Функция-конструктор");
+<<<<<<< HEAD
 console.log('Функция-конструктор')
+=======
+>>>>>>> 2546bae (Add arrays.js)
 
 // class User {
 //     constructor(firstName, lastName, age, password) {
@@ -76,25 +79,34 @@ function User(firstName, lastName, age, password) {
   this.age = age;
   this.password = password;
   //   this.makeOlder = function (){this.age++}
+<<<<<<< HEAD
 //   this.makeOlder = function (){this.age++}
+=======
+>>>>>>> 2546bae (Add arrays.js)
   //   return this - вызывается под капотом
 }
 
 // Статические свойства и методы:
 User.AVG = 85;
+<<<<<<< HEAD
 
 // Методы прототипа instance:
 User.prototype.makeOlder = function () {
   this.age++;
 };
 User.AVG = 85
+=======
+>>>>>>> 2546bae (Add arrays.js)
 
 // Методы прототипа instance:
-User.prototype.makeOlder = function (){this.age++}
+User.prototype.makeOlder = function () {
+  this.age++;
+};
 
 const user1 = new User("Test", "Testovich", 20, "qwerty");
 console.log(user1.age);
 
+<<<<<<< HEAD
 const user2 = new User("Test2", "Testovich2", 30, "131456");
 console.log(user2);
 
@@ -111,23 +123,22 @@ console.log(user1.age);
 console.log(user2.age);
 
 
+=======
+>>>>>>> 2546bae (Add arrays.js)
 const user2 = new User("Test2", "Testovich2", 30, "131456");
 console.log(user2);
- 
 
-
-user1.makeOlder()
+user1.makeOlder();
 console.log(user1.age);
 console.log(user2);
 console.log(user1.age);
-user1.makeOlder()
+user1.makeOlder();
 console.log(user1.age);
-user1.makeOlder()
+user1.makeOlder();
 console.log(user1.age);
-user1.makeOlder()
+user1.makeOlder();
 console.log(user1.age);
 console.log(user2.age);
-
 
 // function User(name) {
 //   this.name = name;
@@ -135,7 +146,10 @@ console.log(user2.age);
 
 // Записываем метод в прототип ОДИН раз
 User.prototype.sayHi = function () {
+<<<<<<< HEAD
 User.prototype.sayHi = function() {
+=======
+>>>>>>> 2546bae (Add arrays.js)
   console.log(`Привет, я ${this.name}`);
 };
 

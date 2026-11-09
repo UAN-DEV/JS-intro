@@ -171,3 +171,5 @@ const arrArrs = [
   [5,6],
 ]
 console.log(myReduce(arrArrs, (a,b)=>a.concat(b)))
+'use strict'
+
