@@ -172,8 +172,6 @@ const arrArrs = [
 ]
 console.log(myReduce(arrArrs, (a,b)=>a.concat(b)))
 'use strict'
-=======
->>>>>>> a85b4cb (Add call, aplay and bind)
 
 function Player(firstName, lastName, foreHand, backHand, age, rate, city) {
   ((this.firstName = firstName),
@@ -213,21 +211,67 @@ const kokiNiva = new Player(
 );
 const players = [maLong, xuXin, kokiNiva];
 
-function getProps(limAge) {
-  if (this.age > limAge) {
-    return console.log("This player if too old");
-  }
-  for (const key in this) {
-    console.log(`${key} = ${this[key]}`);
-  }
+// function getProps(limAge) {
+//   if (this.age > limAge) {
+//     return console.log("This player if too old");
+//   }
+//   for (const key in this) {
+//     console.log(`${key} = ${this[key]}`);
+//   }
+// }
+
+// const getPropsWithThis = getProps.bind(maLong, 35);
+// const limAge = 40;
+
+// for (const player of players) {
+//   getProps.call(player, limAge);
+//   console.log("====================");
+// }
+
+// getPropsWithThis()
+let a = 3;
+const arr1 = [1, 2, , a, 4, 12];
+// arr1.forEach((el,i)=>console.log(el, i))
+arr1.forEach((el, i, arr1) => (arr1[i] = el * 5));
+// arr1.forEach((el,i)=>console.log(el, i))
+
+// Own implementation of forEach
+
+function myForEach(arr, callback, thisArg) {
+  for (let i = 0; i < arr.length; i++)
+    if (arr[i] !== undefined) callback.call(thisArg, arr[i], i, arr);
 }
 
-const getPropsWithThis = getProps.bind(maLong, 35);
-const limAge = 40;
+myForEach(arr1, (el, i) => console.log(el, i));
 
-for (const player of players) {
-  getProps.call(player, limAge);
-  console.log("====================");
+// find, findIndex
+
+const arr2 = ["Donic", "Stiga", "DHS", "Xiom", "TSP"];
+
+console.log(arr2.find((el) => el === "DHS"));
+
+console.log(arr2.find((el, i, arr2) => arr2[i + 1] === "DHS"));
+
+console.log(arr2.findIndex((el) => el === "DHS"));
+console.log(arr2.findIndex((el) => el === "DHs"));
+console.log(arr1.findIndex((el) => el % 2 === 0));
+console.log(arr1.findLastIndex((el) => el % 2 === 1));
+
+// map
+
+const strIntArr = ["1", "5", "10", "adfs"];
+const parseToInt = (item) => parseInt(item) * 10;
+const intArr = strIntArr.map(parseToInt);
+console.log(intArr);
+
+// Own implementation map
+
+function myMap(arr, callback, thisArg) {
+  const result = [];
+  for (let i = 0; i < arr.length; i++) {
+    result.push(callback.call(thisArg, arr[i], i, arr));
+  }
+  return result;
 }
 
-getPropsWithThis()
+console.log(myMap(strIntArr, parseToInt));
