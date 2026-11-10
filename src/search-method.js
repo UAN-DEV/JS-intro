@@ -275,3 +275,4 @@ function myMap(arr, callback, thisArg) {
 }
 
 console.log(myMap(strIntArr, parseToInt));
+console.log(myReduce(arrArrs, (a,b)=>a.concat(b)))
