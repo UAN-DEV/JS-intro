@@ -56,7 +56,6 @@ console.log("null :>> ", null1);
 // const sum1 = String(a1 + a2);
 
 // console.log("sum :>> ", sum1);
-<<<<<<< HEAD
 
 // const op1 = Number(prompt("Введите первое число:"));
 // const op2 = +prompt("Введите второе число:");
