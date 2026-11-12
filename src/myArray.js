@@ -107,3 +107,4 @@ function logger({
 
 logger(user);
 logger();
+// console.log(myArray.reverse());
