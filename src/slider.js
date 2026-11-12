@@ -8,24 +8,22 @@ const slides = [
 ];
 
 const slideImg = document.createElement("img");
+let currentIndex = 0;
+const addAttributesToElement = (el = slideImg, attributes = slides[currentIndex]) => {for (const attr in attributes) el[attr] = attributes[attr]}
 const sliderWrapper = document.querySelector('.sliderWrapper')
-slideImg.src = slides[0].src;
-slideImg.alt = slides[0].alt;
+addAttributesToElement()
 sliderWrapper.prepend(slideImg)
 
 const [prevBtn, nextBtn] = document.querySelectorAll(".navBtn");
-let currentIndex = 0;
 
 function prev(e) {
 e.target.matches(".prewBtn") ? currentIndex = (currentIndex - 1 + slides.length) % slides.length : currentIndex;
-slideImg.src = slides[currentIndex].src;
-slideImg.alt = slides[currentIndex].alt;
+addAttributesToElement()
 }
 
 function next(e) {
 e.target.matches(".nextBtn") ? currentIndex = (currentIndex + 1) % slides.length : currentIndex;
-slideImg.src = slides[currentIndex].src;
-slideImg.alt = slides[currentIndex].alt;
+addAttributesToElement()
 }
 
 prevBtn.addEventListener("click", prev);
