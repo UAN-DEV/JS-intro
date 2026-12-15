@@ -1,0 +1,11 @@
+.counter{
+  min-height: 100vh;
+  font-size: 20vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+button{
+  font-size: .2em;
+}
